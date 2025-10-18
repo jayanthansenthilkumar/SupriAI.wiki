@@ -1,6 +1,6 @@
 # SupriAI - Quick Reference & Architecture Guide
 
-**Last Updated**: October 17, 2025  
+**Last Updated**: October 18, 2025  
 **Audience**: Developers & Contributors
 
 ---
@@ -8,70 +8,70 @@
 ## 🏗️ Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    BROWSER CHROME EXTENSION                      │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                   │
+┌────────────────────────────────────────────────────────────────┐
+│                    BROWSER CHROME EXTENSION                    │
+├────────────────────────────────────────────────────────────────┤
+│                                                                │
 │  ┌─────────────────┐  ┌─────────────────┐  ┌──────────────┐    │
 │  │   POPUP PAGE    │  │  DASHBOARD PAGE │  │ FOCUS BLOCK  │    │
-│  │ (src/popup/)    │  │  (src/dashboard/)  │  (focus-block.│   │
+│  │ (src/popup/)    │  │  (src/dashboard/)  │  (focus-block│    │
 │  │ Stats, Skills   │  │ 15+ Views,      │  │   html)      │    │
 │  │ Timers, Themes  │  │ Analytics, Mgmt │  │ Timer, Stats │    │
 │  └────────┬────────┘  └────────┬────────┘  └──────┬───────┘    │
-│           │                    │                   │             │
-│           └────────┬───────────┴───────────────────┘             │
-│                    │                                              │
-│        chrome.runtime.sendMessage()                              │
-│                    ▼                                              │
-│  ┌──────────────────────────────────────────────────────────┐   │
-│  │    BACKGROUND SERVICE WORKER (background.js)             │   │
-│  ├──────────────────────────────────────────────────────────┤   │
-│  │ • Message routing & handling                              │   │
-│  │ • Database operations                                     │   │
-│  │ • Tab tracking & monitoring                              │   │
-│  │ • Focus mode management                                  │   │
-│  │ • Module coordination                                    │   │
-│  └────────┬────────────────────────┬──────────────┬─────────┘   │
-│           │                        │              │              │
-│           ▼                        ▼              ▼              │
-│  ┌────────────────┐    ┌─────────────────┐ ┌──────────────┐   │
-│  │  DB Manager    │    │  AI Processor   │ │  Personality │   │
-│  │  (sql.js)      │    │  (OpenAI/       │ │  Engine      │   │
-│  │                │    │   Anthropic)    │ │ (Weekly      │   │
-│  │  Tables:       │    │                 │ │  snapshots)  │   │
-│  │  - visits      │    │ • Summarize     │ └──────────────┘   │
-│  │  - sessions    │    │ • Tagging       │ ┌──────────────┐   │
-│  │  - highlights  │    │ • Insights      │ │ Skill        │   │
-│  │  - insights    │    │                 │ │ Tracker      │   │
-│  │  - tags        │    └─────────────────┘ │ • Detect     │   │
-│  │  - personality │                        │ • Courses    │   │
-│  │  - goals       │    ┌─────────────────┐ └──────────────┘   │
-│  │  - skills      │    │ Other Modules   │ ┌──────────────┐   │
-│  │  - etc.        │    │ • Goal          │ │ Learning     │   │
-│  │                │    │   Alignment     │ │ Analytics    │   │
-│  │ Storage:       │    │ • Digital Twin  │ │ • Sessions   │   │
-│  │ Chrome Local   │    │ • Mindfulness   │ │ • Paths      │   │
-│  │                │    │ • Premium Feat. │ │ • Insights   │   │
-│  └────────┬───────┘    └─────────────────┘ └──────────────┘   │
-│           │                                                      │
-│           └─────────────────────────────────────────────┐       │
-│                                                         │       │
-│  ┌───────────────────────────────────────────────────┐ │       │
-│  │  CONTENT SCRIPT (content.js)                       │ │       │
-│  │  • Inject on all websites                          │ │       │
-│  │ • Track scroll depth, highlights, interactions     │ │       │
-│  │ • Detect focus mode                                │ │       │
-│  │ • Send context to background                       │ │       │
-│  └───────────────────────────────────────────────────┘ │       │
-│                                                         │       │
-└─────────────────────────────────────────────────────────┘       │
-                              │                                    │
-                              │ HTTP REST Calls                    │
-                              ▼                                    │
-┌─────────────────────────────────────────────────────────────────┐
-│                  BACKEND SERVER (Node.js/Express)               │
-├─────────────────────────────────────────────────────────────────┤
-│  Port: 3000                                                     │
+│           │                    │                  │            │
+│           └────────┬───────────┴──────────────────┘            │
+│                    │                                           │
+│        chrome.runtime.sendMessage()                            │
+│                    ▼                                           │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │    BACKGROUND SERVICE WORKER (background.js)             │  │
+│  ├──────────────────────────────────────────────────────────┤  │
+│  │ • Message routing & handling                             │  │
+│  │ • Database operations                                    │  │
+│  │ • Tab tracking & monitoring                              │  │
+│  │ • Focus mode management                                  │  │
+│  │ • Module coordination                                    │  │
+│  └────────┬────────────────────────┬──────────────┬─────────┘  │
+│           │                        │              │            │
+│           ▼                        ▼              ▼            │
+│  ┌────────────────┐    ┌─────────────────┐ ┌──────────────┐    │
+│  │  DB Manager    │    │  AI Processor   │ │  Personality │    │
+│  │  (sql.js)      │    │  (OpenAI/       │ │  Engine      │    │
+│  │                │    │   Anthropic)    │ │ (Weekly      │    │
+│  │  Tables:       │    │                 │ │  snapshots)  │    │
+│  │  - visits      │    │ • Summarize     │ └──────────────┘    │
+│  │  - sessions    │    │ • Tagging       │ ┌──────────────┐    │
+│  │  - highlights  │    │ • Insights      │ │ Skill        │    │
+│  │  - insights    │    │                 │ │ Tracker      │    │
+│  │  - tags        │    └─────────────────┘ │ • Detect     │    │
+│  │  - personality │                        │ • Courses    │    │
+│  │  - goals       │    ┌─────────────────┐ └──────────────┘    │
+│  │  - skills      │    │ Other Modules   │ ┌──────────────┐    │
+│  │  - etc.        │    │ • Goal          │ │ Learning     │    │
+│  │                │    │   Alignment     │ │ Analytics    │    │
+│  │ Storage:       │    │ • Digital Twin  │ │ • Sessions   │    │
+│  │ Chrome Local   │    │ • Mindfulness   │ │ • Paths      │    │
+│  │                │    │ • Premium Feat. │ │ • Insights   │    │
+│  └────────┬───────┘    └─────────────────┘ └──────────────┘    │
+│           │                                                    │
+│           └─────────────────────────────────────────────┐      │
+│                                                         │      │
+│  ┌────────────────────────────────────────────────────┐ │      │
+│  │  CONTENT SCRIPT (content.js)                       │ │      │
+│  │  • Inject on all websites                          │ │      │
+│  │ • Track scroll depth, highlights, interactions     │ │      │
+│  │ • Detect focus mode                                │ │      │
+│  │ • Send context to background                       │ │      │
+│  └────────────────────────────────────────────────── ─┘ │      │
+│                                                         │      │
+└─────────────────────────────────────────────────────────┘      │
+                              │                                  │
+                              │ HTTP REST Calls                  │
+                              ▼                                  │
+┌────────────────────────────────────────────────────────────────┐
+│                  BACKEND SERVER (Node.js/Express)              │
+├────────────────────────────────────────────────────────────────┤
+│  Port: 3000                                                    │
 │  • /api/auth/* - Authentication                                │
 │  • /api/users/* - User management                              │
 │  • /api/memories/* - Memory CRUD                               │
@@ -79,15 +79,15 @@
 │  • /api/stats - Aggregated stats                               │
 │  • /api/sync - Bulk sync                                       │
 │  • /health - Health check                                      │
-└────────────────────┬─────────────────────────────────────────────┘
+└────────────────────┬───────────────────────────────────────────┘
                      │ Mongoose ODM
                      ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    MONGODB ATLAS (Cloud)                         │
+│                    MONGODB ATLAS (Cloud)                        │
 ├─────────────────────────────────────────────────────────────────┤
 │  Collections:                                                   │
 │  • users - User accounts and settings                           │
-│  • memories - Browsing history and insights                    │
+│  • memories - Browsing history and insights                     │
 │  • Remote backup of extension data                              │
 └─────────────────────────────────────────────────────────────────┘
 ```
